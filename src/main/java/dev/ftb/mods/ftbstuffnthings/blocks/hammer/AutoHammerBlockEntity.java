@@ -350,7 +350,7 @@ public class AutoHammerBlockEntity extends BlockEntity {
     }
 
     public Collection<ItemStack> getOverflow() {
-        return overflow;
+        return List.copyOf(overflow);
     }
 
     public int getTimeout() {
