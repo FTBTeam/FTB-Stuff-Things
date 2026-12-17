@@ -22,10 +22,11 @@ import net.minecraft.world.level.storage.loot.parameters.LootContextParams;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.*;
+import java.util.concurrent.ConcurrentHashMap;
 
 public class LootSummaryCollection {
     private static final LootSummaryCollection EMPTY_COLLECTION = new LootSummaryCollection(Map.of(), Map.of());
-    private static final Map<Integer, List<WrappedLootSummary>> item2summaryCache = new HashMap<>();
+    private static final Map<Integer, List<WrappedLootSummary>> item2summaryCache = new ConcurrentHashMap<>();
 
     private static LootSummaryCollection CLIENT_SUMMARY = EMPTY_COLLECTION;
 

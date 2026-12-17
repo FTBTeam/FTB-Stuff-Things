@@ -350,7 +350,7 @@ public class AutoHammerBlockEntity extends BlockEntity {
     }
 
     public Collection<ItemStack> getOverflow() {
-        return overflow;
+        return List.copyOf(overflow);
     }
 
     public int getTimeout() {
@@ -433,7 +433,9 @@ public class AutoHammerBlockEntity extends BlockEntity {
 
         @Override
         public ItemStack getStackInSlot(int slot) {
-            return overflow.get(slot);
+            // since this item handler's size can change on the fly, let's be defensive about out of bounds slot indices
+            // https://github.com/FTBTeam/FTB-Modpack-Issues/issues/14234
+            return slot >= 0 && slot < overflow.size() ? overflow.get(slot) : ItemStack.EMPTY;
         }
 
         @Override
